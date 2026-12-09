@@ -7,18 +7,99 @@
 
 namespace Spryker\Shared\SqlCriteriaBuilder\CriteriaBuilder;
 
-use Everon\Component\CriteriaBuilder\CriteriaBuilderFactoryWorker as EveronCriteriaBuilderFactoryWorker;
+use Spryker\Shared\SqlCriteriaBuilder\Exception\MethodNotSupportedException;
 
-class CriteriaBuilderFactoryWorker extends EveronCriteriaBuilderFactoryWorker implements CriteriaBuilderFactoryWorkerInterface
+class CriteriaBuilderFactoryWorker implements CriteriaBuilderFactoryWorkerInterface
 {
     /**
-     * @inheritDoc
+     * {@inheritDoc}
      */
     public function buildCriteriaBuilder()
     {
-        $criteriaBuilder = new CriteriaBuilder();
-        $this->getFactory()->injectDependencies(CriteriaBuilder::class, $criteriaBuilder);
+        return new CriteriaBuilder();
+    }
 
-        return $criteriaBuilder;
+    /**
+     * @deprecated Not supported anymore, throws {@link \Spryker\Shared\SqlCriteriaBuilder\Exception\MethodNotSupportedException}.
+     *
+     * @throws \Spryker\Shared\SqlCriteriaBuilder\Exception\MethodNotSupportedException
+     *
+     * @return never
+     */
+    public function buildCriteria()
+    {
+        throw MethodNotSupportedException::forMethod(static::class, __FUNCTION__);
+    }
+
+    /**
+     * @deprecated Not supported anymore, throws {@link \Spryker\Shared\SqlCriteriaBuilder\Exception\MethodNotSupportedException}.
+     *
+     * @throws \Spryker\Shared\SqlCriteriaBuilder\Exception\MethodNotSupportedException
+     *
+     * @return never
+     */
+    public function buildCriteriaCriterium(mixed $column, mixed $operator, mixed $value)
+    {
+        throw MethodNotSupportedException::forMethod(static::class, __FUNCTION__);
+    }
+
+    /**
+     * @deprecated Not supported anymore, throws {@link \Spryker\Shared\SqlCriteriaBuilder\Exception\MethodNotSupportedException}.
+     *
+     * @throws \Spryker\Shared\SqlCriteriaBuilder\Exception\MethodNotSupportedException
+     *
+     * @return never
+     */
+    public function buildCriteriaContainer(mixed $criteria, mixed $glue)
+    {
+        throw MethodNotSupportedException::forMethod(static::class, __FUNCTION__);
+    }
+
+    /**
+     * @deprecated Not supported anymore, throws {@link \Spryker\Shared\SqlCriteriaBuilder\Exception\MethodNotSupportedException}.
+     *
+     * @throws \Spryker\Shared\SqlCriteriaBuilder\Exception\MethodNotSupportedException
+     *
+     * @return never
+     */
+    public function buildCriteriaOperator(mixed $className)
+    {
+        throw MethodNotSupportedException::forMethod(static::class, __FUNCTION__);
+    }
+
+    /**
+     * @deprecated Not supported anymore, throws {@link \Spryker\Shared\SqlCriteriaBuilder\Exception\MethodNotSupportedException}.
+     *
+     * @throws \Spryker\Shared\SqlCriteriaBuilder\Exception\MethodNotSupportedException
+     *
+     * @return never
+     */
+    public function buildSqlPart(mixed $sql, mixed $parameters)
+    {
+        throw MethodNotSupportedException::forMethod(static::class, __FUNCTION__);
+    }
+
+    /**
+     * @deprecated Not supported anymore, throws {@link \Spryker\Shared\SqlCriteriaBuilder\Exception\MethodNotSupportedException}.
+     *
+     * @throws \Spryker\Shared\SqlCriteriaBuilder\Exception\MethodNotSupportedException
+     *
+     * @return never
+     */
+    public function getFactory()
+    {
+        throw MethodNotSupportedException::forMethod(static::class, __FUNCTION__);
+    }
+
+    /**
+     * @deprecated Not supported anymore, throws {@link \Spryker\Shared\SqlCriteriaBuilder\Exception\MethodNotSupportedException}.
+     *
+     * @throws \Spryker\Shared\SqlCriteriaBuilder\Exception\MethodNotSupportedException
+     *
+     * @return never
+     */
+    public function setFactory(mixed $factory)
+    {
+        throw MethodNotSupportedException::forMethod(static::class, __FUNCTION__);
     }
 }

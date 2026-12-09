@@ -7,8 +7,10 @@
 
 namespace Spryker\Shared\SqlCriteriaBuilder\CriteriaBuilder;
 
-use Everon\Component\CriteriaBuilder\CriteriaBuilderFactoryWorkerInterface as EveronCriteriaBuilderFactoryWorkerInterface;
-
-interface CriteriaBuilderFactoryWorkerInterface extends EveronCriteriaBuilderFactoryWorkerInterface
+interface CriteriaBuilderFactoryWorkerInterface
 {
+    /**
+     * @return \Spryker\Shared\SqlCriteriaBuilder\CriteriaBuilder\CriteriaBuilderInterface
+     */
+    public function buildCriteriaBuilder();
 }
